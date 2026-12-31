@@ -1,0 +1,41 @@
+name: Render Medan New Year 2027 Video
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'photos/**'
+      - 'config.json'
+      - 'src/**'
+      - 'scripts/**'
+  workflow_dispatch:
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install FFmpeg & dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+          npm ci
+          npx playwright-core install chromium
+
+      - name: Render 1080p MP4 Video
+        run: npm run render
+
+      - name: Upload Rendered Video
+        uses: actions/upload-artifact@v4
+        with:
+          name: medan-new-year-2027-video
+          path: out/medan-new-year-2027.mp4
+          retention-days: 30
