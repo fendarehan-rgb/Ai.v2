@@ -1,0 +1,32 @@
+{
+  "name": "Kamu",
+  "age": "",
+  "sender": "Aku",
+  "greeting": "Semoga hari ini penuh dengan hal-hal kecil yang bikin kamu tersenyum.",
+  "photos": [
+    {
+      "src": "photos/memory-0.webp",
+      "caption": "Hari yang cerah dan bunga kesukaanmu"
+    },
+    {
+      "src": "photos/memory-1.webp",
+      "caption": "Piknik kecil, cerita panjang"
+    },
+    {
+      "src": "photos/memory-2.webp",
+      "caption": "Langit sore di perjalanan pulang"
+    },
+    {
+      "src": "photos/memory-3.webp",
+      "caption": "Hal-hal kecil yang ingin kuingat"
+    }
+  ],
+  "letter": "Hari ini aku ingin menyimpan sedikit waktu untuk merayakan kamu.\n\nTerima kasih untuk semua cerita, tawa, dan obrolan kecil yang sering kali jadi bagian terbaik dari hariku.\n\nSelamat ulang tahun. Semoga kita masih punya banyak halaman untuk diisi bersama.",
+  "prayer": "Semoga di usiamu yang baru ini, kamu selalu diberi kesehatan, hati yang tenang, dan keberanian untuk mengejar impianmu.\n\nSemoga ada banyak tempat untuk pulang, teman untuk berbagi cerita, dan alasan untuk tersenyum setiap pagi.\n\nAmin.",
+  "giftMessage": "Setangkai demi setangkai, kurangkai taman kecil ini untukmu.",
+  "closing": "Sekali lagi, selamat ulang tahun!",
+  "confession": "",
+  "yesMessage": "",
+  "noMessage": "Terima kasih sudah menjawab dengan jujur. Aku menghargai keputusanmu.",
+  "music": "original"
+}
