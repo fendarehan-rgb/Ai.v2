@@ -91,6 +91,7 @@ h1 {
 }
 p,
 h1,
+.caption,
 figcaption,
 .signature {
   white-space: pre-line;
@@ -521,12 +522,6 @@ nav button svg {
     background: #526a4630;
   }
 }
-.leave .book {
-  animation: open 0.63s ease-in-out forwards;
-}
-#stage.leave .front {
-  animation: fade 0.3s 0.35s forwards;
-}
 .display,
 .question,
 .ending {
@@ -702,43 +697,6 @@ nav button svg {
 [data-page='prayer'] .art {
   width: min(31vw, 45svh, 390px);
 }
-[data-page='album'] .verso {
-  padding-inline: clamp(32px, 4vw, 54px);
-}
-.thumbnails {
-  display: flex;
-  position: relative;
-  max-width: 100%;
-  overflow-x: auto;
-  gap: 10px;
-  align-items: center;
-  padding: 8px;
-  scroll-snap-type: x proximity;
-  scrollbar-width: thin;
-  scrollbar-color: #bea06c77 transparent;
-}
-.thumbnails button {
-  flex: 0 0 clamp(48px, 5vw, 77px);
-  aspect-ratio: 1;
-  padding: 3px;
-  background: white;
-  border-radius: 2px;
-  box-shadow: 0 2px 5px #4b361936;
-  scroll-snap-align: center;
-}
-.thumbnails button[aria-current='true'] {
-  outline: 2px solid #5e805d;
-  outline-offset: 2px;
-}
-.thumbnails button:focus-visible {
-  outline: 3px solid #b75739;
-}
-.thumbnails img {
-  width: 100%;
-  aspect-ratio: 1;
-  object-fit: cover;
-  pointer-events: none;
-}
 .illustration {
   display: block;
   transition: scale 0.3s;
@@ -747,14 +705,6 @@ nav button svg {
 .art {
   width: min(29vw, 38svh, 340px);
   filter: drop-shadow(0 10px 8px #67461b22);
-}
-[data-page='envelope'] .art {
-  margin-block: 24px;
-  rotate: -6deg;
-}
-[data-page='gift'] .art {
-  margin-block: 10px;
-  animation: breathe 2.2s ease-in-out infinite;
 }
 .cake {
   display: block;
@@ -807,46 +757,7 @@ nav button svg {
 [data-page='wish'] .cake {
   margin-top: 40px;
 }
-figure {
-  position: relative;
-  padding: 12px 12px 19px;
-  background: #fffef8;
-  box-shadow: 0 5px 16px #5b43193b;
-  transform: rotate(-3deg);
-  width: min(100%, 41svh, 375px);
-  touch-action: pan-y pinch-zoom;
-  margin: 6px 0;
-}
-figure:before {
-  position: absolute;
-  content: '';
-  width: 34%;
-  height: 29px;
-  background: repeating-linear-gradient(
-    115deg,
-    #ccb48399 0 6px,
-    #e5d7aa99 6px 12px
-  );
-  top: -11px;
-  left: 33%;
-  rotate: 4deg;
-}
-figure::after {
-  content: '';
-  position: absolute;
-  bottom: -8px;
-  right: -15px;
-  width: 24%;
-  aspect-ratio: 1.2;
-  background: center/contain no-repeat url(../assets/bow.webp);
-  rotate: 17deg;
-  pointer-events: none;
-}
-figure img {
-  width: 100%;
-  aspect-ratio: 1;
-  object-fit: cover;
-}
+.caption,
 figcaption,
 .signature {
   font:
@@ -929,8 +840,9 @@ figcaption {
 .love img {
   top: -31%;
 }
-.ending img {
+.ending .book {
   width: min(38svh, 56vw);
+  font-size: min(0.38svh, 0.56vw);
   transform: translateX(7%);
   filter: drop-shadow(0 12px 12px #49331840);
   animation: close 0.75s ease-out;
@@ -1069,7 +981,7 @@ figcaption {
   --x: -8%;
 }
 #stage.enter > .finale {
-  animation: arrive 2s 8s both;
+  animation: arrive 0.45s 8s both;
 }
 .finale p,
 .finale .actions {
@@ -1170,8 +1082,7 @@ figcaption {
   }
   .sheet .recto::before,
   .verso::after,
-  .sheet h1::after,
-  .thumbnails {
+  .sheet h1::after {
     display: none;
   }
   .leaf::before {
@@ -1217,9 +1128,6 @@ figcaption {
   .sheet .writing p {
     font-size: clamp(21px, 5.7vw, 25px);
   }
-  [data-page='album'] figure {
-    width: min(96%, 36svh, 315px);
-  }
   [data-page='wish'] .cake .art {
     width: min(42vw, 22svh, 200px);
   }
@@ -1264,12 +1172,6 @@ figcaption {
   .display .cta {
     font-size: 14px;
     padding-inline: 14px;
-  }
-  [data-page='album'] figure {
-    width: min(94%, 32svh);
-  }
-  figure {
-    padding: 8px 8px 12px;
   }
   figcaption {
     font-size: 20px;
@@ -1338,9 +1240,6 @@ figcaption {
   .sheet figcaption {
     font-size: 19px;
   }
-  .sheet figure {
-    padding: 9px;
-  }
 }
 @media (max-height: 540px) and (orientation: landscape) {
   [data-page='cover'] #stage {
@@ -1367,11 +1266,6 @@ figcaption {
   to {
     opacity: 1;
     transform: none;
-  }
-}
-@keyframes open {
-  to {
-    transform: rotateY(-102deg) rotate(-4deg);
   }
 }
 @keyframes close {

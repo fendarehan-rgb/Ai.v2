@@ -109,6 +109,35 @@ export function soundtrack(source, button) {
     start() {
       if (!touched && !enabled && !button.hidden) set(true)
     },
+    // A short filtered noise envelope for paper, ribbon and breath.
+    cue(page) {
+      if (!context || !enabled || quiet || document.hidden) return
+      const blowing = page === 'cake'
+      const duration = blowing ? 0.48 : 0.28
+      const buffer = context.createBuffer(
+        1,
+        Math.ceil(context.sampleRate * duration),
+        context.sampleRate,
+      )
+      const samples = buffer.getChannelData(0)
+      for (let i = 0; i < samples.length; i++)
+        samples[i] =
+          (Math.random() * 2 - 1) *
+          Math.sin((Math.PI * i) / samples.length) ** 2
+      const noise = context.createBufferSource()
+      noise.buffer = buffer
+      const filter = context.createBiquadFilter()
+      filter.type = 'bandpass'
+      filter.frequency.value = blowing ? 500 : 1600
+      filter.frequency.exponentialRampToValueAtTime(
+        blowing ? 220 : 480,
+        context.currentTime + duration,
+      )
+      const volume = context.createGain()
+      volume.gain.value = 0.07
+      noise.connect(filter).connect(volume).connect(gain)
+      noise.start()
+    },
     changePage(page) {
       const muted = page === 'error' || page === 'end'
       const party = page === 'party'

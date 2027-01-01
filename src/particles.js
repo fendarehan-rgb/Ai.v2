@@ -57,12 +57,18 @@ function light(x, y, r, color) {
 function atmosphere(t) {
   const dark = document.body.classList.contains('dark')
   const gather =
-    page === 'party' ? Math.max(0, Math.min(1, (t - 5) / 3, (11 - t) / 3)) : 0
+    page === 'lily'
+      ? Math.max(0, 1 - t / 2.5)
+      : page === 'party'
+        ? Math.max(0, Math.min(1, (t - 5) / 3, (11 - t) / 3))
+        : 0
   for (let i = 0; i < moteCount; i++) {
     const [u, v, a, r] = dust[i]
     let x = w * u,
       y = v * h
     ctx.globalAlpha = 0.55 + 0.4 * Math.sin(t * 1.5 + a)
+    if (page === 'question')
+      ctx.globalAlpha *= Math.min(1, Math.max(0, t * 2 - a * 0.48))
     if (dark && v > 0.38) {
       x += 23 * Math.sin(t * 0.8 + a)
       y += 14 * Math.cos(t * 0.5 + a)
@@ -163,6 +169,19 @@ function draw(now) {
   last = now
   ctx.clearRect(0, 0, w, h)
   atmosphere(t)
+  if (page === 'dissolve') {
+    const spread = Math.min(1, t)
+    for (const [u, v, a, r] of dust) {
+      const x =
+        w / 2 + (u - 0.5) * Math.min(w * 0.75, h * 0.42) * (1 + spread * 1.45)
+      const y =
+        h / 2 + (v - 0.5) * h * 0.4 - spread * 90 + Math.sin(a + t * 3) * 20
+      ctx.globalAlpha = Math.sin(Math.PI * spread)
+      glow(x, y, 17 * r, '#ffb1bf')
+      light(x, y, r, '#fff0b9')
+    }
+    ctx.globalAlpha = 1
+  }
   if (page === 'party' && t > 5) bloom(t - 5)
   if (page === 'party' && t >= 2 && t < 8 && t - lastBurst > 0.55) {
     lastBurst = t
@@ -197,7 +216,12 @@ function schedule() {
   last = performance.now()
   frame = requestAnimationFrame(draw)
 }
-document.addEventListener('visibilitychange', schedule)
+let stoppedAt
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) stoppedAt = performance.now()
+  else if (stoppedAt) start += performance.now() - stoppedAt
+  schedule()
+})
 export function scene(name) {
   ctx.clearRect(0, 0, w, h)
   page = name
